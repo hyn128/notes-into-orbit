@@ -1,0 +1,13 @@
+{
+  "index": "INDEX.md",
+  "folder_doc": "CONTEXT.md",
+  "rule_docs": ["AGENTS.md", "CLAUDE.md", "GEMINI.md"],
+  "changelog": "HISTORY.md",
+  "archive_dir": null,
+  "skip_dirs": ["assets"],
+  "header_keys": ["기준일", "상태", "결론"],
+  "date_keys": ["기준일"],
+  "no_header": [],
+  "auto_save": false,
+  "save_every": 5
+}
