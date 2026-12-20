@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "elastic-memory",
+  "version": "0.1.0",
+  "description": "AI와 나눈 대화에서 남길 것을 볼트 문서로 저장하고, 색인을 따라 필요한 문서만 읽게 하는 스킬과 훅. (이름은 임시)",
+  "author": {
+    "name": "hyn128",
+    "url": "https://github.com/hyn128"
+  },
+  "keywords": [
+    "obsidian",
+    "vault",
+    "memory",
+    "index",
+    "auto-save",
+    "hooks"
+  ],
+  "license": "MIT",
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/codex.json",
+      "interface": {
+        "displayName": "elastic-memory",
+        "shortDescription": "대화에서 남길 것을 볼트 문서로",
+        "longDescription": "대화에서 나온 결정, 오류와 해결, 다시 볼 질문과 답, 참고 자료, 사진을 볼트 문서로 저장하고 INDEX, CONTEXT, HISTORY를 맞춘다. 훅 세 개(SessionStart, PostToolUse, Stop)가 쓴 문서를 검사하고 정한 턴 수마다 저장하게 한다.",
+        "developerName": "hyn128",
+        "category": "Productivity",
+        "capabilities": [
+          "Instructions"
+        ],
+        "defaultPrompt": [
+          "볼트 초기화",
+          "저장해",
+          "볼트 검사"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "elastic-memory",
+  "version": "0.1.0",
+  "description": "대화에서 남길 것을 볼트 문서로 저장하고, 색인을 따라 필요한 문서만 읽게 하는 스킬과 훅."
+}

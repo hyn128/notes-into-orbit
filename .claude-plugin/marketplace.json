@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "elastic-memory",
-      "description": "남길 것을 볼트 문서로 저장하고 INDEX, CONTEXT, HISTORY를 맞춘다. 훅 4개(SessionStart, PostToolUse, Stop, PreCompact)가 함께 등록된다.",
+      "description": "남길 것을 볼트 문서로 저장하고 INDEX, CONTEXT, HISTORY를 맞춘다. Claude Code에서는 훅 4개(SessionStart, PostToolUse, Stop, PreCompact)가 함께 등록된다.",
       "source": "./",
       "category": "productivity"
     }
