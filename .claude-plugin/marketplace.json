@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "elastic-memory",
+  "description": "AI와 나눈 대화가 문서로 쌓이는 볼트: 자동 저장, 색인으로 읽기, 쓴 문서 검사. (이름은 임시)",
+  "owner": {
+    "name": "hyn128",
+    "url": "https://github.com/hyn128"
+  },
+  "plugins": [
+    {
+      "name": "elastic-memory",
+      "description": "남길 것을 볼트 문서로 저장하고 INDEX, CONTEXT, HISTORY를 맞춘다. 훅 4개(SessionStart, PostToolUse, Stop, PreCompact)가 함께 등록된다.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

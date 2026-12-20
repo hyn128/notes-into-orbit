@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.obsidian/
+measure/*/runs/
+measure/*/inbox/
