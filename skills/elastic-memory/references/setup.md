@@ -25,7 +25,7 @@
 
 자동 저장 질문에는 무엇이 달라지는지 한 줄씩 붙인다.
 
-- 켬: 정한 턴 수마다, 그리고 대화가 압축되기 전후에 AI가 저장 기준표로 대화를 살펴 묻지 않고 저장한다. 저장한 문서는 한 줄씩 알린다. 그만큼 토큰을 더 쓴다.
+- 켬: 정한 턴 수마다 AI가 저장 기준표로 대화를 살펴 묻지 않고 저장한다. Claude Code에서는 대화가 압축되기 전후에도 저장한다. 저장한 문서는 한 줄씩 알린다. 그만큼 토큰을 더 쓴다.
 - 끔: 사용자가 `저장해`라고 할 때만 저장한다. 쓴 문서 검사는 계속 한다.
 
 ## 3. 쓰기 전에 보여 준다
@@ -34,9 +34,9 @@
 
 1. `vault.json`: [templates/vault.json](../templates/vault.json)에 답을 넣는다. `auto_save`와 `save_every`가 자동 저장 답이다. 이미 쓰는 색인, 안내 문서 이름이 있으면 `index`, `folder_doc`, `changelog`를 그 이름으로 바꾼다.
 2. `AGENTS.md`: [templates/AGENTS.md](../templates/AGENTS.md)의 `<...>`를 답으로 채운다. 저장하지 않기로 한 것은 저장 기준표에서 "저장하지 않음"으로 바꾼다. 이미 `AGENTS.md`가 있으면 없는 절만 끝에 더한다.
-3. `CLAUDE.md`, `GEMINI.md`: 없으면 `@AGENTS.md` 한 줄만 있는 파일을 만든다. 있으면 그 줄만 더한다.
+3. `CLAUDE.md`, `GEMINI.md`: 없으면 `@AGENTS.md` 한 줄만 있는 파일을 만든다. 있으면 그 줄만 더한다. Claude Code와 Gemini CLI가 이 줄을 따라 `AGENTS.md`를 불러온다. Codex는 `AGENTS.md`를 바로 읽으므로 따로 만들 파일이 없다.
 4. `INDEX.md`, `HISTORY.md`, 폴더마다 `CONTEXT.md`: [templates](../templates/)의 틀로 만든다. 문서가 이미 있는 폴더는 문서 제목과 첫 몇 줄만 보고 문서 표를 채운다.
-5. `.vault/check_vault.py`: 이 플러그인의 `scripts/check_vault.py`를 복사한다. 훅이 없는 도구에서도 검사할 수 있게 하려는 것이다.
+5. `.vault/check_vault.py`: 이 플러그인의 `scripts/check_vault.py`를 복사한다. 이 스킬 폴더(`SKILL.md`가 있는 곳)에서 두 단계 위가 플러그인 맨 위다. 훅이 없는 도구에서도 검사할 수 있게 하려는 것이다.
 
 폴더 구조를 바꾸기로 했으면 옮길 목록(어디에서 어디로)을 먼저 보여 준다. 옮긴 뒤 링크를 고친다. 문서는 지우지 않는다.
 

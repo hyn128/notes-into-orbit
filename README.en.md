@@ -9,17 +9,20 @@
 
 Working name.
 
-Decisions, fixed errors and answers from an AI chat stay inside that session. This plugin saves them as markdown files in your own folder and lets you find them again through an index. It is one skill and four hooks for Claude Code.
+Decisions, fixed errors and answers from an AI chat stay inside that session. This plugin saves them as markdown files in your own folder and lets you find them again through an index. It is one skill plus hooks, and it works in Claude Code, Codex and Gemini CLI.
 
 All files stay on your computer. The hooks and the check script do not use the network.
 
 ## Status
 
-As of 2026-12-20.
+As of 2026-12-21.
 
-- The skill, four hooks and the check script exist.
-- On Claude Code 2.1.353 the plugin loads, the four hooks register, and the session start hook runs.
-- The Stop, PostToolUse and PreCompact hooks were tested by feeding them input directly. There is no long record of real use yet.
+- The skill, the hooks and the check script exist.
+- On Claude Code 2.1.353 the plugin loads, the four hooks register, and the session start hook runs. The Stop, PostToolUse and PreCompact hooks were tested by feeding them input directly.
+- On Codex CLI 0.179.0 the plugin installs, the skill and `AGENTS.md` are read, and the three hooks run.
+- On Gemini CLI 0.74.1 the extension installs, the skill and `GEMINI.md` are read, and the hook at the end of an answer runs. The hook after a file write was tested by feeding it input directly.
+- Codex and Gemini CLI were run with the model reply replaced by a fake one. They were not tested in a signed-in chat.
+- There is no long record of real use in any of the three yet.
 - Keeping history in Git and undoing by asking is not built.
 - Not published to a repository yet. Install from a local folder for now.
 - Templates and hook messages are written in Korean.
@@ -52,26 +55,39 @@ This is one vault. A vault with hundreds of docs has not been measured.
 
 ## Install
 
-You need Claude Code and `python3`. No extra packages.
+You need `python3`. No extra packages. It is not in a repository yet. Once it is, use the repository in place of the folder path.
 
-From a local folder:
+Claude Code:
 
 ```bash
 claude --plugin-dir <path to this folder>
 ```
-
-Once it is in a repository (it is not yet):
 
 ```text
 /plugin marketplace add <owner>/<repo>
 /plugin install elastic-memory@elastic-memory
 ```
 
-Enabling the plugin registers the four hooks. In a folder without `vault.json` the hooks do nothing.
+Codex:
+
+```bash
+codex plugin marketplace add <path to this folder>
+codex plugin add elastic-memory@elastic-memory
+```
+
+After installing, open `/hooks` in Codex and allow the three hooks.
+
+Gemini CLI:
+
+```bash
+gemini extensions install <path to this folder>
+```
+
+Installing registers the hooks. In a folder without `vault.json` the hooks do nothing.
 
 ## Setup
 
-Open Claude Code in the folder you want as a vault and send `볼트 초기화` (vault setup).
+Open Claude Code, Codex or Gemini CLI in the folder you want as a vault and send `볼트 초기화` (vault setup).
 
 <img src="assets/init.en.svg" width="1200" alt="A card asks how to split folders. Picking one option builds the folder tree" />
 
@@ -135,12 +151,29 @@ Saved images go into `assets/` in the topic folder, named by date and content. V
 
 ## Hooks
 
-| Hook | When | What it does |
-|---|---|---|
-| SessionStart | On start, on resume, right after compaction | States the reading order and whether auto-save is on. After compaction it has the AI save the unsaved list from the summary |
-| PostToolUse | Right after a file in the vault is written | Returns broken links in that doc |
-| Stop | When an answer ends | If docs written this turn have check errors, has the AI fix them. If auto-save is on and enough turns have passed since the last save, has the AI save |
-| PreCompact | Right before compaction | Has the summary include a list of unsaved items |
+| What it does | Claude Code | Codex | Gemini CLI |
+|---|---|---|---|
+| On session start, states the reading order and whether auto-save is on | SessionStart | SessionStart | Not included |
+| Right after a doc in the vault is written, returns its broken links | PostToolUse | PostToolUse | AfterTool |
+| When an answer ends, checks the docs written and, if auto-save is on, has the AI save every set number of turns | Stop | Stop | AfterAgent |
+| Before compaction, has the summary list unsaved items, and after compaction has the AI save that list | PreCompact, SessionStart | Not supported | Not supported |
+
+What does not work in Codex and Gemini CLI:
+
+- Saving around compaction works only in Claude Code. In Codex and Gemini CLI a hook cannot add instructions to the compaction summary. Those two only get the check every set number of turns.
+- There is no session start hook for Gemini CLI. The vault's `GEMINI.md` imports `AGENTS.md`, so the reading order still reaches the model.
+- Codex does not run plugin hooks until you review and allow them in `/hooks`.
+- A doc written by a shell command is not checked right after the write. The check at the end of the answer sees it.
+
+Each tool reads its own hook config. There is one script, `scripts/vault_hooks.py`.
+
+| File | Read by |
+|---|---|
+| `hooks/claude.json` | Claude Code |
+| `hooks/codex.json` | Codex |
+| `hooks/hooks.json` | Gemini CLI |
+
+Claude Code also reads `hooks/hooks.json`. It does not know those event names, skips them, and leaves two warning lines in the debug log.
 
 Turn counts and the list of docs written are kept outside the vault. If a hook script fails, the chat is not blocked.
 
@@ -171,14 +204,15 @@ Limits of these numbers:
 - I wrote the test chats, and the small talk in them is obvious. Real chats are less clear.
 - These were not Claude Code sessions. They were separate runs given the same rules and the chat log.
 - The whole chat was saved once at the end. The hook firing every five turns was not measured.
+- Codex and Gemini models were not measured.
 
 The test chats, images, resulting vaults and the scoring script are in `measure/2026-12-20/`. The images and vaults are packed in `data.tar.gz`.
 
-## Other tools
+## Instruction files per tool
 
-The rules are plain text in `AGENTS.md`, so Codex and Gemini CLI read them too. `CLAUDE.md` and `GEMINI.md` are one line: `@AGENTS.md`.
+The rules live in one place, the vault's `AGENTS.md`. Codex reads `AGENTS.md` directly. `CLAUDE.md` and `GEMINI.md` are one line, `@AGENTS.md`, and Claude Code and Gemini CLI follow it to load `AGENTS.md`.
 
-Hooks exist for Claude Code only. In other tools, save by saying so, and run the check with the copy at `.vault/check_vault.py` in the vault.
+In a tool without hooks, save by saying so, and run the check with the copy at `.vault/check_vault.py` in the vault.
 
 ## Similar projects
 

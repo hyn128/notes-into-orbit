@@ -9,17 +9,20 @@
 
 이름은 임시입니다.
 
-AI와 대화하다 보면 정한 것, 해결한 오류, 받은 답이 세션 안에만 남습니다. 이 플러그인은 그것을 내 폴더의 마크다운 문서로 저장하고, 색인을 따라 다시 찾게 합니다. Claude Code용 스킬 하나와 훅 네 개로 되어 있습니다.
+AI와 대화하다 보면 정한 것, 해결한 오류, 받은 답이 세션 안에만 남습니다. 이 플러그인은 그것을 내 폴더의 마크다운 문서로 저장하고, 색인을 따라 다시 찾게 합니다. 스킬 하나와 훅으로 되어 있고, Claude Code, Codex, Gemini CLI에서 씁니다.
 
 문서는 전부 내 컴퓨터에 있습니다. 훅과 검사 스크립트는 네트워크를 쓰지 않습니다.
 
 ## 상태
 
-2026-12-20 기준입니다.
+2026-12-21 기준입니다.
 
-- 스킬, 훅 네 개, 검사 스크립트가 있습니다.
-- Claude Code 2.1.353에서 플러그인이 읽히고, 훅 네 개가 등록되고, 세션을 열 때 훅이 도는 것을 확인했습니다.
-- Stop, PostToolUse, PreCompact 훅은 입력을 직접 넣어 시험했습니다. 실제 대화에서 오래 써 본 기록은 아직 없습니다.
+- 스킬, 훅, 검사 스크립트가 있습니다.
+- Claude Code 2.1.353에서 플러그인이 읽히고, 훅 네 개가 등록되고, 세션을 열 때 훅이 도는 것을 확인했습니다. Stop, PostToolUse, PreCompact 훅은 입력을 직접 넣어 시험했습니다.
+- Codex CLI 0.179.0에서 플러그인 설치, 스킬과 `AGENTS.md` 읽기, 훅 세 개가 도는 것을 확인했습니다.
+- Gemini CLI 0.74.1에서 확장 설치, 스킬과 `GEMINI.md` 읽기, 답이 끝날 때 도는 훅을 확인했습니다. 파일을 쓴 직후 도는 훅은 입력을 직접 넣어 시험했습니다.
+- Codex와 Gemini CLI는 모델 답을 가짜로 바꿔서 돌렸습니다. 로그인한 실제 대화로는 시험하지 않았습니다.
+- 세 도구 모두 실제 대화에서 오래 써 본 기록은 아직 없습니다.
 - 변경 이력을 Git에 남기고 말로 되돌리는 기능은 없습니다.
 - 저장소에 올리지 않았습니다. 지금은 로컬 폴더로 설치합니다.
 
@@ -51,26 +54,39 @@ AI는 폴더 전체를 읽지 않습니다. `INDEX.md`에서 줄을 찾고, 그 
 
 ## 설치
 
-Claude Code와 `python3`가 필요합니다. 따로 설치할 패키지는 없습니다.
+`python3`가 필요합니다. 따로 설치할 패키지는 없습니다. 아직 저장소에 올리지 않았습니다. 올린 뒤에는 폴더 경로 자리에 저장소를 씁니다.
 
-로컬 폴더로 쓸 때:
+Claude Code:
 
 ```bash
 claude --plugin-dir <이 폴더 경로>
 ```
-
-저장소에 올린 뒤에는 아래처럼 설치합니다. 아직 올리지 않았습니다.
 
 ```text
 /plugin marketplace add <아이디>/<저장소>
 /plugin install elastic-memory@elastic-memory
 ```
 
-플러그인을 켜면 훅 네 개가 같이 등록됩니다. `vault.json`이 없는 폴더에서는 훅이 아무것도 하지 않습니다.
+Codex:
+
+```bash
+codex plugin marketplace add <이 폴더 경로>
+codex plugin add elastic-memory@elastic-memory
+```
+
+설치한 뒤 Codex에서 `/hooks`를 열어 훅 세 개를 허용합니다.
+
+Gemini CLI:
+
+```bash
+gemini extensions install <이 폴더 경로>
+```
+
+설치하면 훅이 같이 등록됩니다. `vault.json`이 없는 폴더에서는 훅이 아무것도 하지 않습니다.
 
 ## 초기화
 
-볼트로 쓸 폴더에서 Claude Code를 열고 `볼트 초기화`라고 보냅니다.
+볼트로 쓸 폴더에서 Claude Code, Codex, Gemini CLI 중 하나를 열고 `볼트 초기화`라고 보냅니다.
 
 <img src="assets/init.svg" width="1200" alt="폴더를 어떻게 나눌지 묻는 카드에서 선택지 하나를 고르면 폴더 구조가 만들어지는 그림" />
 
@@ -134,12 +150,29 @@ AI:  저장했습니다.
 
 ## 훅
 
-| 훅 | 때 | 하는 일 |
-|---|---|---|
-| SessionStart | 세션을 열 때, 이어 할 때, 압축 직후 | 읽는 순서와 자동 저장 상태를 알림. 압축 직후에는 요약의 미저장 목록을 저장하게 함 |
-| PostToolUse | 볼트 안 파일을 쓴 직후 | 방금 쓴 문서의 끊긴 링크를 돌려줌 |
-| Stop | 답을 끝낼 때 | 이번에 쓴 문서와 관련된 검사 오류가 있으면 고치게 함. 자동 저장이 켜져 있고 마지막 저장 뒤 정한 턴 수가 지났으면 저장하게 함 |
-| PreCompact | 대화를 압축하기 직전 | 요약에 미저장 목록을 넣게 함 |
+| 하는 일 | Claude Code | Codex | Gemini CLI |
+|---|---|---|---|
+| 세션을 열 때 읽는 순서와 자동 저장 상태를 알림 | SessionStart | SessionStart | 넣지 않음 |
+| 볼트 안 문서를 쓴 직후 끊긴 링크를 돌려줌 | PostToolUse | PostToolUse | AfterTool |
+| 답을 끝낼 때 쓴 문서를 검사하고, 자동 저장이 켜져 있으면 정한 턴 수마다 저장하게 함 | Stop | Stop | AfterAgent |
+| 압축 직전에 요약에 미저장 목록을 넣게 하고, 압축 직후에 그 목록을 저장하게 함 | PreCompact, SessionStart | 안 됨 | 안 됨 |
+
+Codex와 Gemini CLI에서 안 되는 것입니다.
+
+- 압축 전후 저장은 Claude Code에서만 됩니다. Codex와 Gemini CLI는 훅이 압축 요약에 지침을 넣지 못합니다. 두 도구에서는 정한 턴 수마다 하는 확인만 돕니다.
+- Gemini CLI에는 세션 시작 훅을 넣지 않았습니다. 볼트의 `GEMINI.md`가 `AGENTS.md`를 불러와서 읽는 순서는 그대로 전달됩니다.
+- Codex는 플러그인 훅을 `/hooks`에서 확인하고 허용하기 전에는 돌리지 않습니다.
+- 셸 명령으로 쓴 문서는 쓴 직후 검사에 걸리지 않습니다. 답을 끝낼 때 검사에서 봅니다.
+
+훅 설정은 도구마다 파일이 다릅니다. 스크립트는 `scripts/vault_hooks.py` 하나입니다.
+
+| 파일 | 읽는 도구 |
+|---|---|
+| `hooks/claude.json` | Claude Code |
+| `hooks/codex.json` | Codex |
+| `hooks/hooks.json` | Gemini CLI |
+
+Claude Code도 `hooks/hooks.json`을 읽습니다. 모르는 이벤트 이름이라 건너뛰고, 디버그 로그에 경고 두 줄이 남습니다.
 
 턴 수와 이번에 쓴 문서 목록은 볼트 밖에 둡니다. 훅 스크립트가 실패해도 대화는 막지 않습니다.
 
@@ -170,14 +203,15 @@ python3 scripts/check_vault.py <볼트 경로>
 - 시험 대화는 직접 썼고 잡담이 뚜렷합니다. 실제 대화는 더 애매합니다.
 - Claude Code 세션이 아닙니다. 같은 지침과 대화 기록을 준 별도 실행입니다.
 - 긴 대화를 끝에서 한 번에 저장하게 했습니다. 훅이 다섯 턴마다 도는 상황은 재지 않았습니다.
+- Codex와 Gemini의 모델로는 재지 않았습니다.
 
 시험 대화, 사진, 결과 볼트, 채점 스크립트는 `measure/2026-12-20/`에 있습니다. 사진과 결과 볼트는 `data.tar.gz`로 묶었습니다.
 
-## 다른 도구
+## 도구별 지침 파일
 
-규칙은 `AGENTS.md`에 글로 들어 있어서 Codex나 Gemini CLI도 읽습니다. `CLAUDE.md`와 `GEMINI.md`는 `@AGENTS.md` 한 줄입니다.
+규칙은 볼트의 `AGENTS.md` 한 곳에 있습니다. Codex는 `AGENTS.md`를 바로 읽습니다. `CLAUDE.md`와 `GEMINI.md`는 `@AGENTS.md` 한 줄이고, Claude Code와 Gemini CLI가 그 줄을 따라 `AGENTS.md`를 불러옵니다.
 
-훅은 Claude Code용만 만들었습니다. 다른 도구에서는 `저장해`라고 할 때 저장하고, 검사는 볼트에 복사해 둔 `.vault/check_vault.py`로 돌립니다.
+훅이 없는 도구에서는 `저장해`라고 할 때 저장하고, 검사는 볼트에 복사해 둔 `.vault/check_vault.py`로 돌립니다.
 
 ## 비슷한 것들
 
