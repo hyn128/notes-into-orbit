@@ -6,6 +6,14 @@
     "name": "hyn128",
     "url": "https://github.com/hyn128"
   },
-  "keywords": ["obsidian", "vault", "memory", "index", "auto-save", "hooks"],
-  "license": "MIT"
+  "keywords": [
+    "obsidian",
+    "vault",
+    "memory",
+    "index",
+    "auto-save",
+    "hooks"
+  ],
+  "license": "MIT",
+  "hooks": "./hooks/claude.json"
 }

@@ -1,0 +1,52 @@
+{
+  "description": "Claude Code용. 초기화한 볼트(vault.json이 있는 폴더)에서만 움직입니다: 읽는 순서 안내, 쓴 문서 검사, 자동 저장 확인, 압축 전 미저장 목록.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" session-start --tool claude",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" post-tool-use --tool claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" stop --tool claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto|manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" pre-compact --tool claude",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

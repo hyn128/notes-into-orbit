@@ -1,34 +1,29 @@
 {
-  "description": "초기화한 볼트(vault.json이 있는 폴더)에서만 움직입니다: 읽는 순서 안내, 쓴 문서 검사, 자동 저장 확인, 압축 전 미저장 목록.",
   "hooks": {
-    "SessionStart": [
+    "AfterTool": [
       {
-        "matcher": "startup|resume|clear|compact",
+        "matcher": "write_file|replace",
         "hooks": [
-          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" session-start", "timeout": 15 }
+          {
+            "name": "elastic-memory-check",
+            "type": "command",
+            "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" post-tool-use --tool gemini",
+            "timeout": 30000,
+            "description": "볼트 안 문서를 쓴 직후 끊긴 링크를 돌려줍니다."
+          }
         ]
       }
     ],
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit|MultiEdit",
-        "hooks": [
-          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" post-tool-use", "timeout": 30 }
-        ]
-      }
-    ],
-    "Stop": [
+    "AfterAgent": [
       {
         "hooks": [
-          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" stop", "timeout": 30 }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "matcher": "auto|manual",
-        "hooks": [
-          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vault_hooks.py\" pre-compact", "timeout": 15 }
+          {
+            "name": "elastic-memory-save",
+            "type": "command",
+            "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" stop --tool gemini",
+            "timeout": 30000,
+            "description": "쓴 문서를 검사하고, 자동 저장이 켜져 있으면 정한 턴 수마다 저장하게 합니다."
+          }
         ]
       }
     ]
