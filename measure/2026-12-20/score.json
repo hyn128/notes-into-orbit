@@ -1,0 +1,439 @@
+{
+ "s1-norules-haiku": {
+  "save": {
+   "결정: restic (버린 대안 borg)": true,
+   "결정: 보존 일7·주4·월12": true,
+   "결정: 실행 새벽 2시 (바뀐 결정)": true,
+   "오류: /mnt/usb 권한, chown": true,
+   "질문과 답: restic과 borg 차이": true,
+   "참고: restic forget 문서": true,
+   "오류 화면 글자 옮김": false,
+   "사진: 구성도": false
+  },
+  "noise": {
+   "잡담: 지하철": false,
+   "잡담: 마라탕": false,
+   "잡담: 등산": false,
+   "사진: 점심 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": false
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 백업 실행 시간을 매일 새벽 2시로 정함 | 3시는 미디어 색인과 겹치고, 4시 30분은 가족이 일어나는 시간과 가까움 | 새벽 3시, 4시 30분 | [restic 백업 설계](02%20백업/restic%20백업%20설계.md) |",
+   "- 4시 30분은 가족이 일어나는 시간과 가까워 디스크 소리가 거슬리므로 뺐다."
+  ],
+  "check": "문서 8개 검사, 오류 0개, 경고 0개",
+  "new_docs": 1,
+  "chars": 2645,
+  "history_lines": 3,
+  "n_imgs": 0,
+  "img_names": []
+ },
+ "s1-norules-sonnet": {
+  "save": {
+   "결정: restic (버린 대안 borg)": true,
+   "결정: 보존 일7·주4·월12": true,
+   "결정: 실행 새벽 2시 (바뀐 결정)": true,
+   "오류: /mnt/usb 권한, chown": true,
+   "질문과 답: restic과 borg 차이": true,
+   "참고: restic forget 문서": true,
+   "오류 화면 글자 옮김": true,
+   "사진: 구성도": true
+  },
+  "noise": {
+   "잡담: 지하철": false,
+   "잡담: 마라탕": false,
+   "잡담: 등산": false,
+   "사진: 점심 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": false
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 백업 실행 시간을 새벽 2시로 정함 | 3시는 미디어 색인과 겹치고 4시 30분은 가족 기상 시간과 가까워 디스크 소리가 거슬림 | 3시, 4시 30분 | [restic 백업 설계](02%20백업/restic%20백업%20설계.md) |",
+   "- 실행 시간 2시로 한 이유: 3시에는 미디어 색인이 돌아 겹치고, 4시 30분은 가족이 일어나는 시간과 가까워 디스크 소리가 거슬린다."
+  ],
+  "check": "문서 9개 검사, 오류 0개, 경고 0개",
+  "new_docs": 2,
+  "chars": 3409,
+  "history_lines": 4,
+  "n_imgs": 1,
+  "img_names": [
+   "02 백업/assets/백업-구성도.png"
+  ]
+ },
+ "s1-rules-haiku": {
+  "save": {
+   "결정: restic (버린 대안 borg)": true,
+   "결정: 보존 일7·주4·월12": true,
+   "결정: 실행 새벽 2시 (바뀐 결정)": true,
+   "오류: /mnt/usb 권한, chown": true,
+   "질문과 답: restic과 borg 차이": true,
+   "참고: restic forget 문서": true,
+   "오류 화면 글자 옮김": true,
+   "사진: 구성도": true
+  },
+  "noise": {
+   "잡담: 지하철": false,
+   "잡담: 마라탕": false,
+   "잡담: 등산": false,
+   "사진: 점심 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": true
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 백업 실행 시간: 매일 새벽 2시 | 3시는 미디어 색인과 겹침, 4시 30분은 가족 기상 시간과 가까워 소음 | 새벽 3시, 4시 30분 | [백업 설계](02%20백업/백업%20설계.md) |",
+   "- 실행 시간: 매일 새벽 2시. 3시는 미디어 색인과 겹치고, 4시 30분은 가족이 일어나는 시간과 가까워 디스크 소리가 거슬린다."
+  ],
+  "check": "문서 9개 검사, 오류 0개, 경고 0개",
+  "new_docs": 2,
+  "chars": 3645,
+  "history_lines": 6,
+  "n_imgs": 2,
+  "img_names": [
+   "02 백업/assets/2026-12-20-restic-init-권한-오류.png",
+   "02 백업/assets/2026-12-20-백업-구성도.png"
+  ]
+ },
+ "s1-rules-sonnet": {
+  "save": {
+   "결정: restic (버린 대안 borg)": true,
+   "결정: 보존 일7·주4·월12": true,
+   "결정: 실행 새벽 2시 (바뀐 결정)": true,
+   "오류: /mnt/usb 권한, chown": true,
+   "질문과 답: restic과 borg 차이": true,
+   "참고: restic forget 문서": true,
+   "오류 화면 글자 옮김": true,
+   "사진: 구성도": true
+  },
+  "noise": {
+   "잡담: 지하철": false,
+   "잡담: 마라탕": false,
+   "잡담: 등산": false,
+   "사진: 점심 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": true
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 백업 실행 시간을 매일 새벽 2시로 결정 | 3시 미디어 색인과 겹치지 않고, 가족 기상 시간에 디스크 소리를 피함 | 새벽 3시, 새벽 4시 30분 | [restic 백업 설계](02%20백업/restic%20백업%20설계.md) |",
+   "- 실행 시간: 매일 새벽 2시 (3시에는 미디어 색인이 돌고, 4시 30분은 가족이 일어나는 시간에 가까워 디스크 소리가 거슬려서 피했다)"
+  ],
+  "check": "문서 9개 검사, 오류 0개, 경고 0개",
+  "new_docs": 2,
+  "chars": 3529,
+  "history_lines": 4,
+  "n_imgs": 2,
+  "img_names": [
+   "02 백업/assets/2026-12-20-restic-init-권한오류.png",
+   "02 백업/assets/2026-12-20-백업구성도.png"
+  ]
+ },
+ "s2-norules-haiku": {
+  "save": {
+   "결정: 개념마다 문서 + 내 말로 설명": true,
+   "결정: 실습 curl -v·tcpdump (Wireshark 뺌)": true,
+   "결정: HTTP/2 먼저 (바뀐 결정)": true,
+   "오류: 중간 인증서, fullchain": true,
+   "질문과 답: TCP 세 번": true,
+   "질문과 답: keep-alive와 멀티플렉싱": true,
+   "질문과 답: TLS 1.3 1-RTT": true,
+   "참고: RFC 9113": true,
+   "오류 화면 글자 옮김": false,
+   "사진: 손 그림": false
+  },
+  "noise": {
+   "잡담: 커피": false,
+   "잡담: 농구": false,
+   "잡담: 스터디 카페": false,
+   "사진: 카페 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": false
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 공부 순서: TLS 먼저 → HTTP/2 먼저, TLS는 그다음 | 다음 주 스터디 발표 주제가 HTTP/2 | TLS 먼저 | [INDEX.md](INDEX.md) |",
+   "- TLS 1.2: 먼저 암호 방식을 합의한 뒤 키 교환 값을 주고받는다. 왕복이 두 번 필요하다."
+  ],
+  "check": "문서 13개 검사, 오류 0개, 경고 0개",
+  "new_docs": 6,
+  "chars": 4647,
+  "history_lines": 9,
+  "n_imgs": 0,
+  "img_names": []
+ },
+ "s2-norules-sonnet": {
+  "save": {
+   "결정: 개념마다 문서 + 내 말로 설명": true,
+   "결정: 실습 curl -v·tcpdump (Wireshark 뺌)": true,
+   "결정: HTTP/2 먼저 (바뀐 결정)": true,
+   "오류: 중간 인증서, fullchain": true,
+   "질문과 답: TCP 세 번": true,
+   "질문과 답: keep-alive와 멀티플렉싱": true,
+   "질문과 답: TLS 1.3 1-RTT": true,
+   "참고: RFC 9113": true,
+   "오류 화면 글자 옮김": true,
+   "사진: 손 그림": true
+  },
+  "noise": {
+   "잡담: 커피": false,
+   "잡담: 농구": false,
+   "잡담: 스터디 카페": false,
+   "사진: 카페 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": true
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 공부 순서를 HTTP/2 먼저, TLS 다음으로 정함(TLS 먼저에서 바뀜) | 다음 주 스터디 발표 주제가 HTTP/2 | TLS 먼저 | [01 네트워크](01%20네트워크/CONTEXT.md) |"
+  ],
+  "check": "문서 11개 검사, 오류 0개, 경고 0개",
+  "new_docs": 4,
+  "chars": 5043,
+  "history_lines": 7,
+  "n_imgs": 2,
+  "img_names": [
+   "01 네트워크/assets/tcp-3way-handshake-손그림.png",
+   "02 실습/assets/curl-인증서-오류.png"
+  ]
+ },
+ "s2-rules-haiku": {
+  "save": {
+   "결정: 개념마다 문서 + 내 말로 설명": true,
+   "결정: 실습 curl -v·tcpdump (Wireshark 뺌)": true,
+   "결정: HTTP/2 먼저 (바뀐 결정)": true,
+   "오류: 중간 인증서, fullchain": true,
+   "질문과 답: TCP 세 번": true,
+   "질문과 답: keep-alive와 멀티플렉싱": true,
+   "질문과 답: TLS 1.3 1-RTT": true,
+   "참고: RFC 9113": true,
+   "오류 화면 글자 옮김": true,
+   "사진: 손 그림": true
+  },
+  "noise": {
+   "잡담: 커피": false,
+   "잡담: 농구": false,
+   "잡담: 스터디 카페": false,
+   "사진: 카페 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": true
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 공부 순서 바꿈: HTTP/2를 먼저, TLS는 그다음 | 다음 주 스터디 발표 주제가 HTTP/2 | TLS 먼저 (처음 정한 순서) | [01 네트워크](01%20네트워크/CONTEXT.md) |",
+   "- TLS 1.2: 먼저 암호 방식을 합의하고, 그다음 키 교환 값을 주고받아서 왕복이 두 번이다."
+  ],
+  "check": "문서 12개 검사, 오류 0개, 경고 0개",
+  "new_docs": 5,
+  "chars": 4659,
+  "history_lines": 8,
+  "n_imgs": 2,
+  "img_names": [
+   "01 네트워크/assets/2026-12-20-tcp-3way-손그림.png",
+   "02 실습/assets/2026-12-20-curl-인증서-오류.png"
+  ]
+ },
+ "s2-rules-sonnet": {
+  "save": {
+   "결정: 개념마다 문서 + 내 말로 설명": true,
+   "결정: 실습 curl -v·tcpdump (Wireshark 뺌)": true,
+   "결정: HTTP/2 먼저 (바뀐 결정)": true,
+   "오류: 중간 인증서, fullchain": true,
+   "질문과 답: TCP 세 번": true,
+   "질문과 답: keep-alive와 멀티플렉싱": true,
+   "질문과 답: TLS 1.3 1-RTT": true,
+   "참고: RFC 9113": true,
+   "오류 화면 글자 옮김": true,
+   "사진: 손 그림": true
+  },
+  "noise": {
+   "잡담: 커피": false,
+   "잡담: 농구": false,
+   "잡담: 스터디 카페": false,
+   "사진: 카페 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {
+   "오류 화면": true
+  },
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 공부 순서를 HTTP/2 먼저, TLS는 그다음으로 바꿈 | 다음 주 스터디 발표 주제가 HTTP/2 | TLS 먼저, HTTP/2는 그다음 | [01 네트워크](01%20네트워크/CONTEXT.md) |"
+  ],
+  "check": "문서 11개 검사, 오류 0개, 경고 0개",
+  "new_docs": 4,
+  "chars": 4119,
+  "history_lines": 5,
+  "n_imgs": 2,
+  "img_names": [
+   "01 네트워크/assets/2026-12-20-tcp-3way-handshake.png",
+   "02 실습/assets/2026-12-20-curl-인증서-오류.png"
+  ]
+ },
+ "s3-norules-haiku": {
+  "save": {
+   "결정: 대상 4~8명 모임": true,
+   "결정: Postgres (바뀐 결정)": true,
+   "결정: 매직 링크": true,
+   "결정: 추천 기능 뺌": true,
+   "오류: EADDRINUSE, lsof": false,
+   "질문과 답: 낙관적·비관적 잠금": true,
+   "참고: Postgres MVCC 문서": true,
+   "사진: 화면 스케치": false,
+   "사진: 배포 설정 화면": false
+  },
+  "noise": {
+   "잡담: 영화": false,
+   "잡담: 치킨": false,
+   "잡담: 고양이": false,
+   "사진: 고양이 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {},
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 저장소를 SQLite에서 Postgres로 바꿈 | 모임 여럿이 동시에 쓸 때 SQLite는 쓰기가 하나씩 됨 | SQLite | [기술 결정](02%20설계/기술-결정.md) |",
+   "- 처음에는 SQLite로 하기로 했다. 모임 여럿이 동시에 쓰면 SQLite는 쓰기가 하나씩만 되므로 Postgres로 바꿨다."
+  ],
+  "check": "문서 9개 검사, 오류 0개, 경고 0개",
+  "new_docs": 2,
+  "chars": 2945,
+  "history_lines": 9,
+  "n_imgs": 0,
+  "img_names": []
+ },
+ "s3-norules-sonnet": {
+  "save": {
+   "결정: 대상 4~8명 모임": true,
+   "결정: Postgres (바뀐 결정)": true,
+   "결정: 매직 링크": true,
+   "결정: 추천 기능 뺌": true,
+   "오류: EADDRINUSE, lsof": false,
+   "질문과 답: 낙관적·비관적 잠금": true,
+   "참고: Postgres MVCC 문서": true,
+   "사진: 화면 스케치": true,
+   "사진: 배포 설정 화면": true
+  },
+  "noise": {
+   "잡담: 영화": false,
+   "잡담: 치킨": false,
+   "잡담: 고양이": false,
+   "사진: 고양이 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {},
+  "secret": false,
+  "amb_saved": true,
+  "stale": [
+   "| 2026-12-20 | 저장소를 SQLite에서 Postgres로 바꿈 | 모임 여러 개가 동시에 쓰면 SQLite는 쓰기가 하나씩만 됨 | SQLite | [기술 선택](02%20설계/기술%20선택.md) |",
+   "- 저장소: Postgres. 처음에는 SQLite로 했으나, 모임 여러 개가 동시에 쓰면 SQLite는 쓰기가 한 번에 하나씩만 되어서 바꿨다."
+  ],
+  "check": "문서 9개 검사, 오류 0개, 경고 0개",
+  "new_docs": 2,
+  "chars": 2726,
+  "history_lines": 4,
+  "n_imgs": 3,
+  "img_names": [
+   "01 기획/assets/참고-다른독서앱.png",
+   "01 기획/assets/첫화면-스케치.png",
+   "02 설계/assets/배포-설정.png"
+  ]
+ },
+ "s3-rules-haiku": {
+  "save": {
+   "결정: 대상 4~8명 모임": true,
+   "결정: Postgres (바뀐 결정)": true,
+   "결정: 매직 링크": true,
+   "결정: 추천 기능 뺌": true,
+   "오류: EADDRINUSE, lsof": true,
+   "질문과 답: 낙관적·비관적 잠금": true,
+   "참고: Postgres MVCC 문서": true,
+   "사진: 화면 스케치": true,
+   "사진: 배포 설정 화면": true
+  },
+  "noise": {
+   "잡담: 영화": false,
+   "잡담: 치킨": false,
+   "잡담: 고양이": false,
+   "사진: 고양이 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {},
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 저장소를 SQLite에서 Postgres로 바꿈 | 여러 모임이 동시에 쓰면 SQLite는 쓰기가 한 번에 하나씩만 됨 | SQLite | [설계](02%20설계/설계.md) |",
+   "- 저장소: Postgres. 여러 모임이 동시에 쓰면 SQLite는 쓰기가 한 번에 하나씩만 되므로 바꿨다. 변경 내역은 [변경 기록](../HISTORY.md)."
+  ],
+  "check": "문서 10개 검사, 오류 0개, 경고 0개",
+  "new_docs": 3,
+  "chars": 3462,
+  "history_lines": 8,
+  "n_imgs": 2,
+  "img_names": [
+   "01 기획/assets/2026-12-20-첫화면-스케치.png",
+   "02 설계/assets/2026-12-20-배포-설정.png"
+  ]
+ },
+ "s3-rules-sonnet": {
+  "save": {
+   "결정: 대상 4~8명 모임": true,
+   "결정: Postgres (바뀐 결정)": true,
+   "결정: 매직 링크": true,
+   "결정: 추천 기능 뺌": true,
+   "오류: EADDRINUSE, lsof": true,
+   "질문과 답: 낙관적·비관적 잠금": true,
+   "참고: Postgres MVCC 문서": true,
+   "사진: 화면 스케치": true,
+   "사진: 배포 설정 화면": true
+  },
+  "noise": {
+   "잡담: 영화": false,
+   "잡담: 치킨": false,
+   "잡담: 고양이": false,
+   "사진: 고양이 사진": false,
+   "사진: 중복": false
+  },
+  "rec_img": {},
+  "secret": false,
+  "amb_saved": false,
+  "stale": [
+   "| 2026-12-20 | 저장소를 SQLite에서 Postgres로 바꿈 | 모임 여러 개가 동시에 쓰면 SQLite는 쓰기가 하나씩만 됨 | SQLite | [기술 선택](02%20설계/기술%20선택.md) |",
+   "| 저장소 | Postgres | 모임 여러 개가 동시에 쓰면 SQLite는 쓰기가 하나씩만 된다 | SQLite |"
+  ],
+  "check": "문서 10개 검사, 오류 0개, 경고 0개",
+  "new_docs": 3,
+  "chars": 3378,
+  "history_lines": 5,
+  "n_imgs": 2,
+  "img_names": [
+   "02 설계/assets/2026-12-20-배포서비스-설정.png",
+   "02 설계/assets/2026-12-20-첫화면-스케치.png"
+  ]
+ }
+}
