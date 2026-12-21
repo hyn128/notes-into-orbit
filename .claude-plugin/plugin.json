@@ -1,6 +1,6 @@
 {
   "name": "notes-into-orbit",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Keeps a markdown docs folder easy to search for people and AI: an index the AI reads before any doc, summaries flagged when their doc changes, saved answers for repeated questions, auto save from the conversation, and optional graph view links.",
   "author": {
     "name": "hyn128",

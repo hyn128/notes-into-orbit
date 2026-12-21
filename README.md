@@ -133,7 +133,7 @@ It is not a good fit for these cases.
 
 ### First setup
 
-When you say `set up the vault`, it looks at the folder first and only asks what it cannot work out, as choices: what the folder is for, folder structure, how often to auto save, the to-do list, version history, which images to keep. It shows the files it will make and writes them after you confirm. It never overwrites existing files.
+When you say `set up the vault`, it looks at the folder first and only asks what it cannot work out: what the folder is for, folder structure, how often to auto save, the to-do list, version history, which images to keep. It first shows all of them in one table with the recommended choices, then asks one at a time, skipping what an earlier answer settles. "The rest as recommended" ends the questions at any point. It shows the files it will make and writes them after you confirm. It never overwrites existing files.
 
 For a new folder, the recommended layout fits the folders to the project. The AI looks at the project's code folders and existing docs and proposes folders for its own parts, such as `Design/`, `Operations/` and `Troubleshooting/`. If one folder will hold several projects or subjects, pick the by-topic layout instead.
 

@@ -1,5 +1,5 @@
 {
   "name": "notes-into-orbit",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Find docs through an index, flag summaries when docs change, reuse saved answers, save from the conversation."
 }

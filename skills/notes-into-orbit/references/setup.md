@@ -17,12 +17,17 @@ The folder is **new** when it has no `.md` files apart from rule docs, else it i
 
 ## 2. Ask with choices
 
-If you have a tool that shows choices, use it. Otherwise show a numbered list and let the user answer with numbers. Ask three or four at a time and mark one choice as recommended. Do not ask what you can find out yourself.
+Do not ask what you can find out yourself. Then:
+
+1. Show one table of the questions that apply to this folder (leave out rows whose condition does not hold): question, choices, recommended. It tells the user how many things there are to decide. Decide nothing in this step.
+2. Ask one question at a time, in table order. Later questions depend on earlier answers, so never ask two at once. With a tool that shows choices, put each question in its own call, with the recommended choice marked and the line of each choice from the notes below. Without one, ask in a message with numbered choices and their lines, and let the user answer with a number.
+3. Each question also offers "the rest as recommended". If the user picks it, stop asking and use the recommended values for the rows left.
+4. Skip a question an earlier answer makes moot: no turn count when auto save is off, no graph view links or plugins when Obsidian is not used. Skip "What is this vault for" when the folder or the conversation already makes it clear, and say what you took it to be.
 
 | Question | Choices | Recommended |
 |---|---|---|
-| What is this vault for | study notes, project docs, work notes, other (type it) | none |
 | (existing folder) How to bring it in | 1. keep the layout, add the index on top. 2. keep the layout, add the index, and add header lines to each doc the first time it is edited. 3. reorganize the layout (see [adopt.md](adopt.md)) | 1 |
+| What is this vault for | study notes, project docs, work notes, other (type it) | none |
 | (new folder) Folder layout | fit to this project, by topic, numbered topics (`01 Name`), PARA | fit to this project when the vault is for one project (purpose is project docs, or the vault sits inside a project); else by topic |
 | Auto save | on, off | on |
 | (on) Check every how many turns | 3, 5, 10 | 5 |
@@ -37,7 +42,7 @@ If you have a tool that shows choices, use it. Otherwise show a numbered list an
 | Images | by the image rules, save all, save none | by the image rules |
 | Language and tone of docs | the language of this conversation, other (type it) | the language of this conversation |
 
-Add one line under each of these questions on what changes.
+What each choice changes, to show with it:
 
 Folder layout:
 - fit to this project: the vault holds one project. Look at that project first (its README, top-level folders, existing docs and what this conversation is about) and propose up to about eight top-level folders named after its own parts, such as `Design/`, `Operations/`, `Troubleshooting/` or one folder per component. Show the list and create the folders only after the user confirms. Do not make a folder per project.
