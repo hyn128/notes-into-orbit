@@ -6,7 +6,7 @@
           {
             "name": "notes-into-orbit-prompt",
             "type": "command",
-            "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" prompt --tool gemini",
+            "command": "python3 \"$GEMINI_PROJECT_DIR/.vault/vault_hooks.py\" prompt --tool gemini",
             "timeout": 10000,
             "description": "Hands a matching saved answer to the model and, with the read log on, opens a record for the question."
           }
@@ -20,7 +20,7 @@
           {
             "name": "notes-into-orbit-check",
             "type": "command",
-            "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" post-tool-use --tool gemini",
+            "command": "python3 \"$GEMINI_PROJECT_DIR/.vault/vault_hooks.py\" post-tool-use --tool gemini",
             "timeout": 30000,
             "description": "Reports broken links in a vault doc just written and, with the read log on, logs docs read and searches."
           }
@@ -33,7 +33,7 @@
           {
             "name": "notes-into-orbit-save",
             "type": "command",
-            "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" stop --tool gemini",
+            "command": "python3 \"$GEMINI_PROJECT_DIR/.vault/vault_hooks.py\" stop --tool gemini",
             "timeout": 30000,
             "description": "Checks the docs written this turn and, with auto save on, has the conversation saved every few turns."
           }

@@ -44,6 +44,8 @@ gemini extensions install https://github.com/hyn128/notes-into-orbit
 
 Codex는 설치한 뒤 `/hooks`를 열어 훅 네 개를 허용합니다.
 
+Gemini CLI는 처음 설정 때 문서 폴더에 훅 설정(`.gemini/settings.json`)이 들어가고, 처음 실행하기 전에 허용할지 묻습니다.
+
 그다음 문서 폴더에서 AI를 열고 `문서 폴더 설정해 줘`라고 말하면 시작합니다. 아직 문서 폴더가 없어도 괜찮습니다.
 
 ## 무엇을 할 수 있나요?

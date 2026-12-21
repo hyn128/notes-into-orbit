@@ -29,7 +29,8 @@ The plugin runs in every folder, so this keeps it to the vaults that were set up
 Per tool
   claude  hooks/claude.json. The written file is tool_input.file_path. Check errors go to stderr with exit code 2.
   codex   hooks/codex.json. Written files are read from the apply_patch text. Otherwise as claude.
-  gemini  hooks/hooks.json. AfterTool is post-tool-use, AfterAgent is stop, BeforeAgent is prompt. Only JSON on stdout.
+  gemini  The vault's .gemini/settings.json, written at setup from templates/gemini-settings.json and run from
+          the copy in .vault/. AfterTool is post-tool-use, AfterAgent is stop, BeforeAgent is prompt. Only JSON on stdout.
 
 Read log (only when trace is true in vault.json)
   One line per question: the vault docs read and their size in characters, search words, docs written, and the

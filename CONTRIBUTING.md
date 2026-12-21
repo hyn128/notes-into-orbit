@@ -27,7 +27,7 @@ Open an issue first and describe the case: what you were doing, what you said to
 | `skills/notes-into-orbit/references/` | Longer steps for setup, saving, moving in a folder and capturing a session |
 | `skills/notes-into-orbit/templates/` | The files that setup copies into a docs folder |
 | `scripts/` | The scripts. Setup also copies them into the docs folder's `.vault/` |
-| `hooks/` | Hook settings for Claude Code (`claude.json`), Codex (`codex.json`) and Gemini CLI (`hooks.json`). All of them call `scripts/vault_hooks.py` |
+| `hooks/` | Hook settings for Claude Code (`claude.json`) and Codex (`codex.json`). Gemini CLI's are in `skills/notes-into-orbit/templates/gemini-settings.json`, which setup writes into the vault. All of them call `vault_hooks.py`. Keep `hooks/hooks.json` out: Claude reads it and refuses events it does not know |
 | `assets/` | README images. The SVG files are made by the Python files next to them |
 
 ## Making a change

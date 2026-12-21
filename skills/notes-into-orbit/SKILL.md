@@ -147,7 +147,7 @@ With `trace` true, the hooks log the docs read and the searches for each questio
 
 ## What the hooks do
 
-Installed as a plugin in Claude Code and Codex, or as an extension in Gemini CLI, the hooks come with it. In a folder without `vault.json` they do nothing.
+Installed as a plugin in Claude Code and Codex, the hooks come with it. In Gemini CLI they run from the vault's `.gemini/settings.json`, which setup writes; for a vault without it, copy `scripts/vault_hooks.py` into `.vault/` and write that file as in step 5 of [setup.md](references/setup.md), after asking. In a folder without `vault.json` they do nothing.
 
 | When | What | Claude Code | Codex | Gemini CLI |
 |---|---|---|---|---|

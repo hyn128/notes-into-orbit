@@ -44,6 +44,8 @@ gemini extensions install https://github.com/hyn128/notes-into-orbit
 
 In Codex, open `/hooks` after installing and allow the four hooks.
 
+In Gemini CLI, setup writes the hooks into the docs folder (`.gemini/settings.json`). Gemini CLI asks before it runs them the first time.
+
 Then open the AI in your docs folder and say `set up the vault`. It is fine if you have no docs folder yet.
 
 ## What can it do?

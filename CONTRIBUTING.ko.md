@@ -27,7 +27,7 @@ GitHub 이슈에 아래 내용을 적어 주세요.
 | `skills/notes-into-orbit/references/` | 처음 설정, 저장, 기존 폴더 들여오기, 대화 옮기기의 자세한 순서 |
 | `skills/notes-into-orbit/templates/` | 처음 설정 때 문서 폴더에 복사하는 파일 |
 | `scripts/` | 스크립트. 처음 설정 때 문서 폴더의 `.vault/`에도 복사됩니다 |
-| `hooks/` | Claude Code(`claude.json`), Codex(`codex.json`), Gemini CLI(`hooks.json`)의 훅 설정. 모두 `scripts/vault_hooks.py`를 부릅니다 |
+| `hooks/` | Claude Code(`claude.json`), Codex(`codex.json`)의 훅 설정. Gemini CLI 훅은 `skills/notes-into-orbit/templates/gemini-settings.json`에 있고 처음 설정 때 볼트에 들어갑니다. 모두 `vault_hooks.py`를 부릅니다. `hooks/hooks.json`은 두지 않습니다. Claude가 이 파일을 읽고 모르는 이벤트가 있으면 거부합니다 |
 | `assets/` | README 그림. SVG 파일은 옆에 있는 파이썬 파일이 만듭니다 |
 
 ## 고칠 때
