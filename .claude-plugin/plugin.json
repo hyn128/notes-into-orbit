@@ -16,6 +16,5 @@
     "agents"
   ],
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "hooks": "./hooks/claude.json"
 }
