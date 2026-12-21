@@ -1,6 +1,6 @@
 # 자동 저장 실측 (2026-12-20)
 
-결과는 저장소 맨 위 README의 "자동 저장 실측" 절에 있습니다.
+결과는 저장소 맨 위 README의 "효과" 절에 있습니다. 이 실측에 쓴 틀은 스킬 이름을 바꾸기 전 판(`skills/elastic-memory/templates/`, 커밋 "Cover Codex and Gemini CLI in skill docs and README")입니다. `mkvault.py`는 그 판의 틀을 읽으므로, 다시 만들려면 그 커밋을 꺼내 실행합니다.
 
 | 파일 | 내용 |
 |---|---|

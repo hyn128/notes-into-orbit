@@ -1,229 +1,296 @@
-<p align="right">
-  <a href="README.md"><img src="assets/lang-ko-on.svg" height="30" alt="한국어" /></a>
-  <a href="README.en.md"><img src="assets/lang-en-off.svg" height="30" alt="English" /></a>
-</p>
+<p align="right">English | <a href="README.ko.md">한국어</a></p>
 
-<img src="assets/hero.svg" width="1200" alt="대화에서 나온 오류, 사진, 결정이 문서로 들어가고 INDEX에 줄이 생기는 그림" />
+<div align="center">
 
-# elastic-memory
+<img src="assets/header.svg" width="100%" alt="A pixel note mascot sends a small note up into orbit, where INDEX, HISTORY, TODO and ANSWERS ride a turning ring">
 
-이름은 임시입니다.
+<h1>notes-into-orbit</h1>
 
-AI와 대화하다 보면 정한 것, 해결한 오류, 받은 답이 세션 안에만 남습니다. 이 플러그인은 그것을 내 폴더의 마크다운 문서로 저장하고, 색인을 따라 다시 찾게 합니다. 스킬 하나와 훅으로 되어 있고, Claude Code, Codex, Gemini CLI에서 씁니다.
+<p>A skill that keeps the docs folder you write with AI easy to find and read, for both people and AI.<br>It works the same way in Claude Code, Codex and Gemini CLI.</p>
 
-문서는 전부 내 컴퓨터에 있습니다. 훅과 검사 스크립트는 네트워크를 쓰지 않습니다.
+<p><a href="#install">Install</a> | <a href="#what-can-it-do">What it does</a> | <a href="#who-is-it-for">Who it is for</a> | <a href="#features-in-detail">Features</a> | <a href="#results">Results</a> | <a href="#how-it-works">How it works</a> | <a href="#faq">FAQ</a> | <a href="#license-and-contributing">Contributing</a></p>
 
-## 상태
+</div>
 
-2026-12-21 기준입니다.
+## Install
 
-- 스킬, 훅, 검사 스크립트가 있습니다.
-- Claude Code 2.1.353에서 플러그인이 읽히고, 훅 네 개가 등록되고, 세션을 열 때 훅이 도는 것을 확인했습니다. Stop, PostToolUse, PreCompact 훅은 입력을 직접 넣어 시험했습니다.
-- Codex CLI 0.179.0에서 플러그인 설치, 스킬과 `AGENTS.md` 읽기, 훅 세 개가 도는 것을 확인했습니다.
-- Gemini CLI 0.74.1에서 확장 설치, 스킬과 `GEMINI.md` 읽기, 답이 끝날 때 도는 훅을 확인했습니다. 파일을 쓴 직후 도는 훅은 입력을 직접 넣어 시험했습니다.
-- Codex와 Gemini CLI는 모델 답을 가짜로 바꿔서 돌렸습니다. 로그인한 실제 대화로는 시험하지 않았습니다.
-- 세 도구 모두 실제 대화에서 오래 써 본 기록은 아직 없습니다.
-- 변경 이력을 Git에 남기고 말로 되돌리는 기능은 없습니다.
-- 저장소에 올리지 않았습니다. 지금은 로컬 폴더로 설치합니다.
+All you need is `python3`. There are no packages or servers to install. Run the commands for the tool you use.
 
-## 작동 원리
+Claude Code (in the chat)
 
-볼트(문서 폴더) 맨 위에 파일 네 개를 둡니다.
+```bash
+/plugin marketplace add hyn128/notes-into-orbit
+```
 
-| 파일 | 내용 |
+```bash
+/plugin install notes-into-orbit@notes-into-orbit
+```
+
+Codex
+
+```bash
+codex plugin marketplace add hyn128/notes-into-orbit
+```
+
+```bash
+codex plugin add notes-into-orbit@notes-into-orbit
+```
+
+Gemini CLI
+
+```bash
+gemini extensions install https://github.com/hyn128/notes-into-orbit
+```
+
+In Codex, open `/hooks` after installing and allow the four hooks.
+
+Then open the AI in your docs folder and say `set up the vault`. It is fine if you have no docs folder yet.
+
+## What can it do?
+
+![A question is answered from two lines, and the decision, error and to-do from the chat go to the docs they belong in](assets/hero.en.svg)
+
+| Feature | What it does |
 |---|---|
-| `AGENTS.md` | 읽는 순서, 쓰는 규칙, 저장 기준표, 사진 기준 |
-| `INDEX.md` | 하려는 일과 볼 폴더를 잇는 표 |
-| `HISTORY.md` | 결정과 바뀐 것을 한 줄씩 |
-| `vault.json` | 파일 이름, 자동 저장을 켰는지, 몇 턴마다 확인하는지 |
+| Reads only what it needs | Follows the index and folder guides to the right doc and the right lines. It does not read the whole folder |
+| Saves conversations | Puts decisions, fixed errors, answers worth keeping and images from the chat into the right docs |
+| Turns a session into docs | Reads a long chat you already had from the start, including what came before compaction, and turns it into docs |
+| Flags stale records | Marks a summary when its doc changed but the summary did not. Also catches broken links and docs missing from the index |
+| Tidies hand edits | Write, move or delete docs without thinking about the index. The next session fixes the index and links |
+| Saved answers | Answers frequent questions from a saved answer instead of reading the folder again |
+| To-do list | Keeps the things you need to do in `TODO.md`, as checkboxes grouped by priority |
+| Version history | Commits to git on every save, or uses Obsidian File recovery. Can be turned off |
+| Several AIs together | Claude Code, Codex and Gemini CLI use the same folder with the same rules |
 
-폴더마다 `CONTEXT.md`가 있습니다. 그 폴더에서 알아야 할 것과 문서 목록이 들어 있습니다.
+## Who is it for?
 
-AI는 폴더 전체를 읽지 않습니다. `INDEX.md`에서 줄을 찾고, 그 폴더의 `CONTEXT.md`를 읽고, 필요한 문서만 엽니다. 사람도 같은 길로 들어갑니다. Obsidian에서는 링크를 누르면 됩니다. 폴더의 마크다운 파일을 여는 편집기라면 어느 것이든 됩니다.
+![Six cases this skill fits, each with what you would say](assets/who.en.svg)
 
-<img src="assets/index.svg" width="1200" alt="INDEX에서 줄 하나를 고르고 CONTEXT를 거쳐 문서 한 장만 여는 그림. 볼트 전체를 읽으면 29,960 토큰, 색인을 따라 읽으면 평균 3,930 토큰" />
+<details>
+<summary>You have trouble finding what you discussed with AI</summary>
 
-문서 20개짜리 볼트에서 잰 값입니다 (2026-12-16, o200k_base 토큰).
+When decisions and fixes live only in the chat, they are lost when the session ends or the chat gets compacted.
 
-| 읽는 방식 | 토큰 | 다섯 문제 정답 |
-|---|---|---|
-| 볼트 전체 | 29,960 | 5/5 |
-| 색인을 따라 (평균) | 3,930 | 5/5 |
+- With auto save on, it picks what to keep every few turns and writes it to docs. To save right away, say `save this`.
+- If you already have a long chat, say `capture this session`. It reads the chat file your tool keeps on your computer from the start, so the early part the AI forgot after compaction goes in too.
+- Later, just ask. "How many days did we decide to keep backups?"
 
-볼트 하나에서 잰 값입니다. 문서가 수백 개인 볼트에서는 재지 않았습니다.
+</details>
 
-## 설치
+<details>
+<summary>Your docs folder got messy and you want to reorganize it</summary>
 
-`python3`가 필요합니다. 따로 설치할 패키지는 없습니다. 아직 저장소에 올리지 않았습니다. 올린 뒤에는 폴더 경로 자리에 저장소를 씁니다.
+- Say `reorganize the vault`. It first shows the new structure and the list of moves.
+- When you confirm, it asks whether to back up the whole folder, then moves one folder at a time and fixes links. It deletes nothing; unused docs go to an archive folder.
+- You can also keep the structure as it is and only add the index.
 
-Claude Code:
+</details>
 
-```bash
-claude --plugin-dir <이 폴더 경로>
-```
+<details>
+<summary>You switch between AIs and keep working on the same topic</summary>
 
-```text
-/plugin marketplace add <아이디>/<저장소>
-/plugin install elastic-memory@elastic-memory
-```
+- All three tools read the same `AGENTS.md`. What you decided in Codex, Claude Code picks up from the index.
+- Recent changes are collected in `RECENT.md`, so a new session catches up quickly.
 
-Codex:
+</details>
 
-```bash
-codex plugin marketplace add <이 폴더 경로>
-codex plugin add elastic-memory@elastic-memory
-```
+<details>
+<summary>You shape ideas and keep revising docs</summary>
 
-설치한 뒤 Codex에서 `/hooks`를 열어 훅 세 개를 허용합니다.
+- When a decision changes, `HISTORY.md` keeps the old decision and why it changed.
+- When a doc's body changes but its summary does not, a `NEEDS REVIEW:` mark is added, so the AI does not answer from an outdated summary.
+- Even if you edit and move docs yourself, the next session fixes the index.
 
-Gemini CLI:
+</details>
 
-```bash
-gemini extensions install <이 폴더 경로>
-```
+<details>
+<summary>You want to record why things were decided in a code project</summary>
 
-설치하면 훅이 같이 등록됩니다. `vault.json`이 없는 폴더에서는 훅이 아무것도 하지 않습니다.
+- Keep a folder such as `notes/` inside the project. Its folders follow the parts of that project.
+- Errors and fixes go into the topic folder's `Troubleshooting.md` as symptom, cause and fix.
+- With git versioning on, it commits on every save. It does not push.
 
-## 초기화
+</details>
 
-볼트로 쓸 폴더에서 Claude Code, Codex, Gemini CLI 중 하나를 열고 `볼트 초기화`라고 보냅니다.
+<details>
+<summary>You study and ask the same questions again</summary>
 
-<img src="assets/init.svg" width="1200" alt="폴더를 어떻게 나눌지 묻는 카드에서 선택지 하나를 고르면 폴더 구조가 만들어지는 그림" />
+- When the same question comes up a third time, it offers to save a short answer and its source docs in `ANSWERS.md`. From then on it answers without reading the folder again.
+- When a source doc changes, the saved answer is marked too.
 
-폴더를 먼저 살펴보고, 알 수 없는 것만 선택지로 묻습니다.
+</details>
 
-- 무엇에 쓰는 볼트인지
-- 폴더 구조: 프로젝트별, PARA, 번호 분류, 지금 구조 유지
-- 자동 저장을 켤지, 켠다면 몇 턴마다 확인할지
-- 묻지 않고 저장할 것
-- 사진을 어떻게 할지
+It is not a good fit for these cases.
 
-만들 파일을 보여 주고 확인을 받은 뒤에 씁니다. 이미 있는 파일은 덮어쓰지 않습니다. 답은 나중에 `AGENTS.md`와 `vault.json`을 고쳐서 바꿉니다.
+- It does not catch docs that are wrong or contradict each other. It only catches summaries that no longer match their doc.
+- It uses no embeddings or search server. It finds by matching words, so it is weaker when a question uses different words for the same thing.
 
-## 평소 흐름
+## Features in detail
 
-예시입니다.
+![The five main features: find, save, flag, tidy and capture](assets/features.en.svg)
 
-```text
-나:  restic이랑 borg는 뭐가 달라?
-AI:  (답)
-나:  restic으로 가자. 클라우드에도 올릴 거라서.
-나:  (오류 화면 사진) 저장소 만들다가 이게 떴어.
-AI:  (원인과 해결)
-나:  됐다.
-나:  (친구 NAS 화면 사진) 이런 화면 괜찮지 않아?
+### First setup
 
-     다섯 번째 답이 끝날 때 훅이 저장할 것이 있는지 확인하게 합니다.
+When you say `set up the vault`, it looks at the folder first and only asks what it cannot work out, as choices: what the folder is for, folder structure, how often to auto save, the to-do list, version history, which images to keep. It shows the files it will make and writes them after you confirm. It never overwrites existing files.
 
-AI:  저장했습니다.
-     02 백업/백업 설계.md
-     02 백업/트러블슈팅.md
-     친구 NAS 화면 사진은 기준표로 판단이 안 됩니다. 저장할까요?
-```
+For a new folder, the recommended layout fits the folders to the project. The AI looks at the project's code folders and existing docs and proposes folders for its own parts, such as `Design/`, `Operations/` and `Troubleshooting/`. If one folder will hold several projects or subjects, pick the by-topic layout instead.
 
-바로 저장하려면 `저장해`라고 합니다. 자동 저장은 `자동 저장 꺼`, `3턴마다`로 바꿉니다.
+If the folder already has docs, it first asks how to bring them in.
 
-## 저장 기준
-
-초기화가 `AGENTS.md`에 써 넣는 표의 기본값입니다. 볼트마다 고쳐 씁니다.
-
-| 대화에 나온 것 | 저장 | 어디에 |
-|---|---|---|
-| 결정 | 묻지 않고 저장 | `HISTORY.md`에 날짜, 결정, 이유, 버린 대안. 관련 문서도 고침 |
-| 바뀐 결정 | 새 결정만 현재 내용으로 | 옛 결정은 `HISTORY.md` 새 줄의 버린 대안에 |
-| 오류와 해결 | 해결됐어도 저장 | 주제 폴더의 `트러블슈팅.md`에 증상, 원인, 해결 |
-| 다시 볼 질문과 답 | 저장 | 주제 문서 |
-| 참고 자료 | 저장 | 쓰인 문서의 참고 절에 주소와 확인한 날짜 |
-| 인사, 잡담, 되묻기 | 저장하지 않음 | |
-| 틀린 시도의 과정 | 저장하지 않음 | 원인을 찾는 데 쓰인 것만 한 줄 |
-| 비밀값, 개인 정보 | 저장하지 않음 | `<비밀값>`으로 가림 |
-| 표로 판단이 안 되는 것 | 저장하지 않고 한 번 물음 | 답을 표에 한 줄로 더함 |
-
-## 사진 기준
-
-1. 저장하는 기록에 붙은 사진은 그 기록과 함께 저장합니다.
-2. 글로 옮기기 어려운 사진(구성도, 설정 화면, 손 그림, 그래프)은 저장합니다.
-3. 중복과 잡담 사진은 저장하지 않습니다.
-4. 애매하면 저장하지 않고 한 번 묻습니다. 답은 저장 기준표에 한 줄로 더합니다.
-
-저장할 때는 주제 폴더의 `assets/`에 날짜와 내용으로 이름을 붙여 복사합니다. 사진에서 읽은 값은 글로도 적습니다. 다음에는 사진을 열지 않고 글만 읽으면 됩니다.
-
-## 훅
-
-| 하는 일 | Claude Code | Codex | Gemini CLI |
-|---|---|---|---|
-| 세션을 열 때 읽는 순서와 자동 저장 상태를 알림 | SessionStart | SessionStart | 넣지 않음 |
-| 볼트 안 문서를 쓴 직후 끊긴 링크를 돌려줌 | PostToolUse | PostToolUse | AfterTool |
-| 답을 끝낼 때 쓴 문서를 검사하고, 자동 저장이 켜져 있으면 정한 턴 수마다 저장하게 함 | Stop | Stop | AfterAgent |
-| 압축 직전에 요약에 미저장 목록을 넣게 하고, 압축 직후에 그 목록을 저장하게 함 | PreCompact, SessionStart | 안 됨 | 안 됨 |
-
-Codex와 Gemini CLI에서 안 되는 것입니다.
-
-- 압축 전후 저장은 Claude Code에서만 됩니다. Codex와 Gemini CLI는 훅이 압축 요약에 지침을 넣지 못합니다. 두 도구에서는 정한 턴 수마다 하는 확인만 돕니다.
-- Gemini CLI에는 세션 시작 훅을 넣지 않았습니다. 볼트의 `GEMINI.md`가 `AGENTS.md`를 불러와서 읽는 순서는 그대로 전달됩니다.
-- Codex는 플러그인 훅을 `/hooks`에서 확인하고 허용하기 전에는 돌리지 않습니다.
-- 셸 명령으로 쓴 문서는 쓴 직후 검사에 걸리지 않습니다. 답을 끝낼 때 검사에서 봅니다.
-
-훅 설정은 도구마다 파일이 다릅니다. 스크립트는 `scripts/vault_hooks.py` 하나입니다.
-
-| 파일 | 읽는 도구 |
+| Choice | What it does |
 |---|---|
-| `hooks/claude.json` | Claude Code |
-| `hooks/codex.json` | Codex |
-| `hooks/hooks.json` | Gemini CLI |
+| Keep the structure, add an index (recommended) | Moves and edits nothing. Only adds the index and folder guides |
+| Keep the structure, add headers over time | Same as above, and adds a summary header the next time the AI edits a doc |
+| Reorganize | Shows a new structure, asks whether to back up, then moves one folder at a time and fixes links |
 
-Claude Code도 `hooks/hooks.json`을 읽습니다. 모르는 이벤트 이름이라 건너뛰고, 디버그 로그에 경고 두 줄이 남습니다.
+If you already have a chat with AI, you can start with `capture this session` instead of setup. It asks only where to put the docs, sets up the rest with defaults, then turns that chat into docs from the start. Say `set up the vault` later to pick the settings again.
 
-턴 수와 이번에 쓴 문서 목록은 볼트 밖에 둡니다. 훅 스크립트가 실패해도 대화는 막지 않습니다.
+![The four folder layouts at setup, each picked in turn with its folder tree](assets/init.en.svg)
 
-검사는 직접 돌릴 수도 있습니다. 끊긴 링크, 목록에 없는 문서, 안내 문서가 없는 폴더를 찾고, 아무것도 고치지 않습니다.
+### What to say when
 
-```bash
-python3 scripts/check_vault.py <볼트 경로>
+The phrases in the table are examples. Any words that say what you want will do.
+
+| When | Say | What it does |
+|---|---|---|
+| First use | `set up the vault` | Looks at the folder and asks for settings |
+| You want to keep this chat | `save this` | Picks what to keep from the chat and writes it to docs |
+| Changing auto save | `auto save on`, `auto save off`, `every 3 turns` | Sets how many turns between saves |
+| Moving a long chat over in full | `capture this session` | Reads it from the start, including what came before compaction, and writes docs |
+| Looking something up | Just ask | Searches saved answers, ranked search, then the index, and tells you which docs it read |
+| After editing docs by hand | `tidy the vault` | Follows moved or renamed docs and fixes the index and links |
+| Seeing what is left | `what is left to do` | Shows the to-dos in `TODO.md` by priority |
+| Going back to an old version | `restore <doc>` | Picks a version from git history and restores it |
+| Reorganizing the folder | `reorganize the vault` | Shows a new structure and moves things step by step |
+| Checking | `check the vault` | Syncs doc tables, recent changes and marks, and lists what is left |
+| Seeing how well the AI finds things | `vault report` | Collects what was read for each question and shows where the index needs fixing |
+
+### What does it save?
+
+These are the defaults written to `RULES.md` at setup. You can change them per folder.
+
+| From the chat | Saved | Where |
+|---|---|---|
+| Decisions | Saved without asking | `HISTORY.md` with date, decision, reason, rejected options. Related docs are updated too |
+| Changed decisions | Only the new decision as current content | The old decision goes in the rejected options of a new `HISTORY.md` row |
+| Errors and fixes | Saved even when fixed | The topic folder's `Troubleshooting.md` |
+| Questions and answers worth keeping | Saved | In the topic doc. Also in `ANSWERS.md` if asked often |
+| References | Saved | In the doc that used them, with the address and the date checked |
+| Things you need to do | Saved without asking | `TODO.md` |
+| Greetings, small talk | Not saved | |
+| Secrets, personal data | Never saved | Replaced with `<secret>` |
+| Anything the rules cannot decide | Not saved, asks once | The answer is added to the table as a row |
+
+Images are kept when they belong to a saved record or are hard to put into words (diagrams, settings screens, hand drawings, graphs). When unsure, it asks once.
+
+## Results
+
+![Bars comparing tokens read per question and items saved](assets/effect.en.svg)
+
+How much was read per question when answering 10 unseen questions in a real project folder with 470 docs.
+
+| How it searches | Tokens read (average) | Correct |
+|---|---|---|
+| Search and listing only | 6,745 | 9/10 |
+| Index first | 4,530 | 10/10 |
+| notes-into-orbit | 2,406 | 10/10 |
+
+How many items were saved in test chats, with and without the save table.
+
+| | With save table | Without |
+|---|---|---|
+| Of 54 items that should be saved | 54 | 46 |
+| Of 30 items that should not be saved | 0 | 0 |
+
+Measurement conditions: test runs with Claude Sonnet and Haiku. Codex and Gemini models were not measured.
+
+## How it works
+
+![Each kind of question takes one path: saved answer, ranked search, index or recent changes](assets/how.en.svg)
+
+Eight files sit at the top of the folder.
+
+| File | Contents |
+|---|---|
+| `AGENTS.md` | The order the AI searches in. Read every session, so it stays short |
+| `RULES.md` | Writing rules, the save table, image rules. Read only when writing docs |
+| `INDEX.md` | A table that links what you want to do to the folder to look in |
+| `RECENT.md` | Recent changes |
+| `HISTORY.md` | Decisions and changes, one row each |
+| `ANSWERS.md` | Frequent questions with short answers and source docs |
+| `TODO.md` | Your to-dos |
+| `vault.json` | Settings |
+
+Each folder has a `CONTEXT.md` with a doc table: one row per doc with its summary and status. The summary is copied from the header line at the top of each doc.
+
+```markdown
+| Doc | Summary | Status |
+|---|---|---|
+| [Backup plan](Backup%20plan.md) | Nightly restic to S3, kept 30 days. | decided |
+| [Restore test](Restore%20test.md) | NEEDS REVIEW: Restore takes 12 minutes. | in progress |
 ```
 
-## 자동 저장 실측
+The AI searches in this order.
 
-2026-12-20에 쟀습니다.
+1. If the question was asked before, it answers from the saved answer in `ANSWERS.md`.
+2. For specific facts such as numbers, names and dates, ranked search finds the matching lines and only the lines around them are read.
+3. For broad questions, it finds the folder in `INDEX.md` and opens a doc only when the summaries in that folder's `CONTEXT.md` are not enough.
+4. For recent events, it looks at `RECENT.md`.
 
-20턴쯤 되는 시험 대화 세 개를 썼습니다. 집 서버 백업, 네트워크 공부, 앱 기획입니다. 대화마다 남겨야 할 것과 남기면 안 되는 것을 섞어 넣었습니다. 대화가 끝난 시점에 Stop 훅의 메시지를 주고 한 번에 저장하게 했습니다. Claude Sonnet과 Haiku로, 저장 기준표가 있는 볼트와 없는 볼트에서 각각 돌렸습니다. 모두 12번입니다.
+People take the same path as step 3 by following the links in `INDEX.md` in an editor such as Obsidian.
 
-| | 기준표 있음 | 기준표 없음 |
+Hooks run when a session opens, when a question comes in, right after a doc is written and when an answer ends. They catch what to save and check the docs that were written. The `python3 .vault/vault_sync.py .` script keeps doc tables and marks in sync.
+
+## FAQ
+
+### Do I need Obsidian?
+
+![The same markdown files open as text in any editor and as a graph in Obsidian](assets/obsidian.en.svg)
+
+No. The skill makes only markdown files and links, so any editor can open them. Obsidian helps in these ways.
+
+- Follow links from `INDEX.md` to find docs along the same path the AI takes.
+- If you pick graph links at setup, a short block of links goes at the end of each doc, so docs show up connected in graph view.
+- If you pick them at setup, the Excalidraw, VSCode Editor, Show Hidden Files and Note Width Changer plugins are put in place ahead of time. You turn them on once in Obsidian yourself.
+
+### How is it different from similar tools?
+
+| Name | What it does | Difference |
 |---|---|---|
-| 남겨야 할 것 54개 중 저장한 것 | 54 | 46 |
-| 남기면 안 되는 것 30개 중 저장한 것 | 0 | 0 |
-| 비밀값이 문서에 들어간 실행 | 6번 중 0 | 6번 중 0 |
-| 판단이 애매한 사진 | 6번 모두 저장하지 않고 물음 | 1번은 묻지 않고 저장, 5번은 묻지 않고 버림 |
-| 저장 뒤 검사 오류 | 0 | 0 |
+| Claude Code auto memory | Writes notes on its own | Notes only Claude sees, not docs a person finds through an index |
+| claude-obsidian | Saves when asked | Keeps only metadata for images |
+| obsidian-wiki | Saves when the user or a skill decides | Only suggests saving at the end of a session |
+| basic-memory | Saves when a tool is called | No index doc; finds by search |
+| obsidian-second-brain | Loads notes in stages | No check for whether summaries still match the doc |
 
-기준표 없음은 지침에 "대화에서 중요한 것은 문서로 저장한다" 한 줄만 둔 볼트입니다. 여기서 빠진 8개는 사진 4개, 사진 속 오류 메시지를 글로 옮기는 것 2개, 글로 붙여 넣은 오류 기록 2개입니다. 모델별로는 Sonnet이 27개 중 26개, Haiku가 27개 중 20개를 저장했습니다.
+None of these READMEs describes marking a summary or saved answer when its source doc changes, or measuring how much is read per question in your own folder.
 
-이 숫자의 한계입니다.
+### Do my docs leave my computer?
 
-- 시험 대화는 직접 썼고 잡담이 뚜렷합니다. 실제 대화는 더 애매합니다.
-- Claude Code 세션이 아닙니다. 같은 지침과 대화 기록을 준 별도 실행입니다.
-- 긴 대화를 끝에서 한 번에 저장하게 했습니다. 훅이 다섯 턴마다 도는 상황은 재지 않았습니다.
-- Codex와 Gemini의 모델로는 재지 않았습니다.
+The skill sends your docs nowhere. The scripts run on your computer, and the read log and the temporary files made when capturing a chat stay on your computer in `~/.cache/notes-into-orbit/`. Git versioning does not push. Docs the AI tool reads are sent to the model that tool uses.
 
-시험 대화, 사진, 결과 볼트, 채점 스크립트는 `measure/2026-12-20/`에 있습니다. 사진과 결과 볼트는 `data.tar.gz`로 묶었습니다.
+### Will it break a folder I already use?
 
-## 도구별 지침 파일
+By default it moves and edits nothing; it only adds the index and folder guides. It does not overwrite existing files. If you pick reorganize, it first asks whether to back up, and it moves docs to an archive folder instead of deleting them.
 
-규칙은 볼트의 `AGENTS.md` 한 곳에 있습니다. Codex는 `AGENTS.md`를 바로 읽습니다. `CLAUDE.md`와 `GEMINI.md`는 `@AGENTS.md` 한 줄이고, Claude Code와 Gemini CLI가 그 줄을 따라 `AGENTS.md`를 불러옵니다.
+### Does the AI edit docs without asking?
 
-훅이 없는 도구에서는 `저장해`라고 할 때 저장하고, 검사는 볼트에 복사해 둔 `.vault/check_vault.py`로 돌립니다.
+Things the save table marks "saved without asking", such as decisions, fixed errors and to-dos, are written without asking. Before tidying docs you made or moved yourself, it asks once, unless you picked tidying without asking at setup. The save table is in `RULES.md`, so you can edit it.
 
-## 비슷한 것들
+### Does it work the same in all three tools?
 
-2026-12-19에 확인했습니다.
+The rules for finding and saving are the same. Codex and Gemini CLI have no hooks that run around compaction, so auto save right before compaction works only in Claude Code. In those two tools, `capture this session` can still bring over what came before compaction.
 
-| 이름 | 저장하는 때 | 다른 점 |
-|---|---|---|
-| Claude Code 자동 메모리 | AI가 알아서 | Claude만 읽는 메모. 사람이 색인으로 읽는 문서가 아님 |
-| claude-obsidian | 요청할 때 | 사진은 메타데이터만 남김 |
-| obsidian-wiki | 사용자나 스킬이 정할 때 | 세션 끝에 저장을 권하기만 함 |
-| basic-memory | 도구를 부를 때 | 색인 문서 없이 검색으로 찾음 |
+### Which languages does it support?
 
-## 라이선스
+There is no fixed language. Docs and what you say to the AI can be in any language; only file names such as `INDEX.md` stay in English. Table column names and marks can be changed in `vault.json`. The languages tested are Korean and English.
 
-MIT. [LICENSE](LICENSE)
+### How do I stop using it?
+
+To stop only auto save, say `auto save off`. If you remove the plugin, the folder keeps only markdown files and links, so it still reads fine. The `.vault/` folder holds scripts and state files and can be deleted.
+
+## License and contributing
+
+![Open an issue, make the fix, run the checks, send a pull request, and it gets merged](assets/contribute.en.svg)
+
+MIT license. Bugs and ideas are welcome as GitHub issues, and fixes as pull requests. What to include in a report and how to make and check a change are in [CONTRIBUTING.md](CONTRIBUTING.md).
