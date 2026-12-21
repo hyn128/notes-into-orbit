@@ -50,6 +50,12 @@ python3 make_svgs.py .
 python3 make_svgs.py . en
 ```
 
+플러그인 아이콘(`.claude-plugin/icon.png`)은 `make_icon.py`로 만듭니다.
+
+```bash
+python3 make_icon.py ../.claude-plugin/icon.png
+```
+
 ## 확인하기
 
 시험용 문서 폴더를 만들고 그 폴더에서 AI를 열어 `문서 폴더 설정해 줘`라고 말합니다. 그다음 그 폴더에서 아래를 실행합니다.

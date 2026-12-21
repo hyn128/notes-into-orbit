@@ -50,6 +50,12 @@ python3 make_svgs.py .
 python3 make_svgs.py . en
 ```
 
+The plugin icon (`.claude-plugin/icon.png`) comes from `make_icon.py`:
+
+```bash
+python3 make_icon.py ../.claude-plugin/icon.png
+```
+
 ## Checking a change
 
 Make a test docs folder, open the AI there and say `set up the vault`. Then run these in the folder:
