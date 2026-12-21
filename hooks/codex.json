@@ -1,5 +1,5 @@
 {
-  "description": "Codex용. 초기화한 볼트(vault.json이 있는 폴더)에서만 움직입니다: 읽는 순서 안내, 쓴 문서 검사, 자동 저장 확인.",
+  "description": "For Codex. Runs only in a set up vault (a folder with vault.json): reading order, saved answers, checks on written docs, auto save, read log.",
   "hooks": {
     "SessionStart": [
       {
@@ -13,9 +13,20 @@
         ]
       }
     ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/vault_hooks.py\" prompt --tool codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
-        "matcher": "apply_patch",
+        "matcher": "apply_patch|Bash",
         "hooks": [
           {
             "type": "command",

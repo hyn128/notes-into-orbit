@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "elastic-memory",
+  "name": "notes-into-orbit",
   "version": "0.1.0",
-  "description": "AI와 나눈 대화에서 남길 것을 볼트 문서로 저장하고, 색인을 따라 필요한 문서만 읽게 하는 스킬과 훅. (이름은 임시)",
+  "description": "Keeps a markdown docs folder easy to search for people and AI: an index the AI reads before any doc, summaries flagged when their doc changes, saved answers for repeated questions, auto save from the conversation, and optional graph view links.",
   "author": {
     "name": "hyn128",
     "url": "https://github.com/hyn128"
@@ -10,10 +10,11 @@
   "keywords": [
     "obsidian",
     "vault",
-    "memory",
+    "docs",
     "index",
-    "auto-save",
-    "hooks"
+    "knowledge-base",
+    "hooks",
+    "agents"
   ],
   "license": "MIT",
   "skills": "./skills/",
@@ -21,18 +22,18 @@
     "com.openai": {
       "hooks": "./hooks/codex.json",
       "interface": {
-        "displayName": "elastic-memory",
-        "shortDescription": "대화에서 남길 것을 볼트 문서로",
-        "longDescription": "대화에서 나온 결정, 오류와 해결, 다시 볼 질문과 답, 참고 자료, 사진을 볼트 문서로 저장하고 INDEX, CONTEXT, HISTORY를 맞춘다. 훅 세 개(SessionStart, PostToolUse, Stop)가 쓴 문서를 검사하고 정한 턴 수마다 저장하게 한다.",
+        "displayName": "notes-into-orbit",
+        "shortDescription": "Find docs through an index, not by scanning",
+        "longDescription": "The AI reads INDEX.md, then the folder's CONTEXT.md, then only the docs it needs. Doc tables show a one-line summary per doc and mark it when the doc changes. Repeated questions are answered from ANSWERS.md. Hooks check what was written, save from the conversation every few turns, and can log what was read so a report shows where the index fails.",
         "developerName": "hyn128",
         "category": "Productivity",
         "capabilities": [
           "Instructions"
         ],
         "defaultPrompt": [
-          "볼트 초기화",
-          "저장해",
-          "볼트 검사"
+          "set up the vault",
+          "save this",
+          "vault report"
         ]
       }
     }

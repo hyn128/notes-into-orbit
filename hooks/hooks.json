@@ -1,15 +1,28 @@
 {
   "hooks": {
-    "AfterTool": [
+    "BeforeAgent": [
       {
-        "matcher": "write_file|replace",
         "hooks": [
           {
-            "name": "elastic-memory-check",
+            "name": "notes-into-orbit-prompt",
+            "type": "command",
+            "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" prompt --tool gemini",
+            "timeout": 10000,
+            "description": "Hands a matching saved answer to the model and, with the read log on, opens a record for the question."
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace|read_file|read_many_files|grep_search|search_file_content|glob|list_directory|run_shell_command",
+        "hooks": [
+          {
+            "name": "notes-into-orbit-check",
             "type": "command",
             "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" post-tool-use --tool gemini",
             "timeout": 30000,
-            "description": "볼트 안 문서를 쓴 직후 끊긴 링크를 돌려줍니다."
+            "description": "Reports broken links in a vault doc just written and, with the read log on, logs docs read and searches."
           }
         ]
       }
@@ -18,11 +31,11 @@
       {
         "hooks": [
           {
-            "name": "elastic-memory-save",
+            "name": "notes-into-orbit-save",
             "type": "command",
             "command": "python3 \"${extensionPath}/scripts/vault_hooks.py\" stop --tool gemini",
             "timeout": 30000,
-            "description": "쓴 문서를 검사하고, 자동 저장이 켜져 있으면 정한 턴 수마다 저장하게 합니다."
+            "description": "Checks the docs written this turn and, with auto save on, has the conversation saved every few turns."
           }
         ]
       }

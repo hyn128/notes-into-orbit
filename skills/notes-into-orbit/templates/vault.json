@@ -1,0 +1,47 @@
+{
+  "index": "INDEX.md",
+  "folder_doc": "CONTEXT.md",
+  "rule_docs": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "RULES.md"
+  ],
+  "changelog": "HISTORY.md",
+  "answers": "ANSWERS.md",
+  "todo": "TODO.md",
+  "todo_sections": [
+    "Now",
+    "Next",
+    "Later",
+    "Done"
+  ],
+  "archive_dir": null,
+  "skip_dirs": [
+    "assets"
+  ],
+  "header_keys": [
+    "Updated",
+    "Status",
+    "Summary"
+  ],
+  "date_keys": [
+    "Updated"
+  ],
+  "summary_key": "Summary",
+  "no_header": [],
+  "table_keys": [
+    "Summary",
+    "Status"
+  ],
+  "recent": 10,
+  "recent_file": "RECENT.md",
+  "max_doc_chars": 12000,
+  "unlisted_ok": [],
+  "tidy": "ask",
+  "graph": "off",
+  "auto_save": false,
+  "save_every": 5,
+  "trace": false,
+  "versioning": "off"
+}

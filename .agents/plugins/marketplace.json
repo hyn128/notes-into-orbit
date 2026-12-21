@@ -1,11 +1,11 @@
 {
-  "name": "elastic-memory",
+  "name": "notes-into-orbit",
   "interface": {
-    "displayName": "elastic-memory"
+    "displayName": "notes-into-orbit"
   },
   "plugins": [
     {
-      "name": "elastic-memory",
+      "name": "notes-into-orbit",
       "source": {
         "source": "local",
         "path": "./"
