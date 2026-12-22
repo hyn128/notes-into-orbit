@@ -1,5 +1,3 @@
-<p align="right">English | <a href="README.ko.md">한국어</a></p>
-
 <div align="center">
 
 <img src="assets/header.svg" width="100%" alt="A pixel note mascot sends a small note up into orbit, where INDEX, HISTORY, TODO and ANSWERS ride a turning ring">
@@ -9,7 +7,7 @@
 <p>A skill that keeps the docs folder you write with AI easy to find and read, for both people and AI.<br>It works the same way in Claude Code, Codex and Gemini CLI.</p>
 
 <p><a href="#install">Install</a> | <a href="#what-can-it-do">What it does</a> | <a href="#who-is-it-for">Who it is for</a> | <a href="#features-in-detail">Features</a> | <a href="#results">Results</a> | <a href="#how-it-works">How it works</a> | <a href="#faq">FAQ</a> | <a href="#license-and-contributing">Contributing</a></p>
-
+<p>English | <a href="README.ko.md">한국어</a></p>
 </div>
 
 ## Install
